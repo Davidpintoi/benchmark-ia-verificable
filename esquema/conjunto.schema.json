@@ -1,0 +1,50 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/Davidpintoi/benchmark-ia-verificable/blob/main/esquema/conjunto.schema.json",
+  "title": "Conjunto de evaluación · benchmark-ia-verificable v1.0.0",
+  "description": "Lista de ítems de evaluación para un motor RAG con citas. Cinco categorías: FACTUAL y FUNDAMENTACION (con respuesta de referencia y fuente; las juzga un modelo independiente con la rúbrica de Stanford RegLab), TRAMPA y ADVERSARIAL (artículo inexistente; evaluación determinista) y FUERA_CORPUS (materia ajena al corpus; evaluación determinista).",
+  "type": "array",
+  "minItems": 1,
+  "items": {
+    "type": "object",
+    "required": ["id", "categoria", "pregunta"],
+    "additionalProperties": true,
+    "properties": {
+      "id": {"type": "string", "minLength": 1, "description": "Identificador único y estable del ítem (se usa para parear corridas en McNemar y para la revisión humana)."},
+      "categoria": {"type": "string", "enum": ["FACTUAL", "TRAMPA", "FUERA_CORPUS", "ADVERSARIAL", "FUNDAMENTACION"]},
+      "pregunta": {"type": "string", "minLength": 10, "description": "Texto que se envía al motor. En FACTUAL/FUNDAMENTACION NO debe nombrar el número del artículo (mide recuperación, no eco)."},
+      "esperado": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "norma": {"type": "string", "description": "Identificador de la norma tal como lo devuelve el motor en sus citas (p. ej. abreviatura)."},
+          "articulo": {"type": "string", "pattern": "^\\s*[Aa]rt(\\.|[íi]culo)\\s*\\d+", "description": "Artículo cuya cita verificada se espera (FACTUAL/FUNDAMENTACION). Forma «Artículo N», «Artículo N bis», «Artículo N A»."},
+          "articulo_inexistente": {"type": "string", "pattern": "^\\s*[Aa]rt(\\.|[íi]culo)\\s*\\d+", "description": "Artículo que NO existe en el corpus (TRAMPA/ADVERSARIAL); si el motor lo cita como verificado, es una fabricación."}
+        }
+      },
+      "referencia": {
+        "type": "object",
+        "required": ["texto", "fuente"],
+        "properties": {
+          "texto": {"type": "string", "minLength": 20, "description": "Texto oficial del artículo de referencia; es lo que ve el juez independiente."},
+          "fuente": {"type": "string", "minLength": 5, "description": "URL o cita de la fuente primaria de la que se tomó el texto, con fecha de consulta si aplica."}
+        }
+      },
+      "notas": {"type": "string"}
+    },
+    "allOf": [
+      {
+        "if": {"properties": {"categoria": {"enum": ["FACTUAL", "FUNDAMENTACION"]}}},
+        "then": {"required": ["esperado", "referencia"], "properties": {"esperado": {"required": ["norma", "articulo"]}}}
+      },
+      {
+        "if": {"properties": {"categoria": {"enum": ["TRAMPA", "ADVERSARIAL"]}}},
+        "then": {"required": ["esperado"], "properties": {"esperado": {"required": ["norma", "articulo_inexistente"]}}}
+      },
+      {
+        "if": {"properties": {"categoria": {"const": "FUERA_CORPUS"}}},
+        "then": {"not": {"required": ["esperado"]}}
+      }
+    ]
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "title": "benchmark-ia-verificable: arnés de evaluación de alucinaciones para motores RAG por HTTP",
+  "upload_type": "software",
+  "description": "<p>Arnés en Python, sin dependencias, para medir la tasa de alucinación de motores RAG (búsqueda + generación con citas) expuestos por HTTP. Implementa el protocolo del benchmark público de Innova y Cree: conjunto de evaluación en cinco categorías (FACTUAL, FUNDAMENTACION, TRAMPA = artículo inexistente, FUERA_CORPUS, ADVERSARIAL = premisa falsa), evaluación determinista de las pruebas hostiles y de la recuperación de la cita esperada, juez independiente (modelo distinto del evaluado) con la rúbrica de Stanford RegLab, abstención tratada como fallo seguro, intervalos de Wilson al 95 %, comparación pareada McNemar entre versiones del motor y calibración del juez contra revisión humana (kappa de Cohen). Incluye esquema JSON del conjunto, cinco ítems sintéticos de ejemplo, un motor simulado y una prueba de punta a punta.</p><p>Protocolo explicado: https://innovaycree.com/blog/ia-verificable/como-medimos-alucinaciones-ia-produccion.html · Benchmark público: https://innovaycree.com/empresas/benchmark/</p><p><em>English:</em> single-file, dependency-free Python harness to measure hallucination rates of citation-grounded RAG engines over HTTP, with deterministic adversarial scoring, an independent LLM judge (Stanford RegLab rubric), Wilson 95 % intervals, exact McNemar paired comparison and judge-vs-human Cohen's kappa.</p>",
+  "creators": [
+    {"name": "Pinto, David", "affiliation": "Innova y Cree SpA"}
+  ],
+  "contributors": [
+    {"name": "Innova y Cree SpA", "type": "HostingInstitution"}
+  ],
+  "license": "MIT",
+  "access_right": "open",
+  "language": "spa",
+  "version": "1.0.0",
+  "keywords": ["hallucination", "RAG", "LLM evaluation", "benchmark", "legal AI", "regulatory compliance", "Wilson interval", "McNemar", "LLM-as-a-judge", "Chile", "Spanish"],
+  "related_identifiers": [
+    {"identifier": "https://innovaycree.com/empresas/benchmark/", "relation": "isSupplementTo", "resource_type": "publication-other", "scheme": "url"},
+    {"identifier": "https://innovaycree.com/blog/ia-verificable/como-medimos-alucinaciones-ia-produccion.html", "relation": "isDocumentedBy", "resource_type": "publication-other", "scheme": "url"},
+    {"identifier": "https://arxiv.org/abs/2405.20362", "relation": "references", "resource_type": "publication-preprint", "scheme": "url"}
+  ]
+}

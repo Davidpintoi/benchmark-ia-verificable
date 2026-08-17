@@ -1,0 +1,4 @@
+[
+ {"id": "F-001", "veredicto_humano": "EXACTA", "comentario": "Plazo y efecto del silencio correctos y sostenidos por el art. 4."},
+ {"id": "FUND-001", "veredicto_humano": "INCOMPLETA", "comentario": "Omite el contenido obligatorio del registro (producto, dosis y fecha)."}
+]

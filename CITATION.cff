@@ -1,0 +1,38 @@
+cff-version: 1.2.0
+message: "Si usa este arnés, cite el software y, cuando exista, el DOI de Zenodo."
+type: software
+title: "benchmark-ia-verificable: arnés de evaluación de alucinaciones para motores RAG por HTTP"
+abstract: "Arnés en Python (sin dependencias) para medir la tasa de alucinación de motores RAG con citas: conjunto de evaluación en cinco categorías (factual, fundamentación, artículo inexistente, fuera de corpus, premisa falsa), evaluación determinista de las pruebas hostiles, juez independiente con la rúbrica de Stanford RegLab, intervalos de Wilson al 95 %, McNemar pareado entre versiones y kappa de Cohen juez–humano."
+version: 1.0.0
+date-released: 2026-08-18
+license: MIT
+repository-code: "https://github.com/Davidpintoi/benchmark-ia-verificable"
+url: "https://innovaycree.com/empresas/benchmark/"
+keywords:
+  - hallucination
+  - RAG
+  - LLM evaluation
+  - benchmark
+  - legal AI
+  - regulatory compliance
+  - Wilson interval
+  - McNemar test
+  - Chile
+authors:
+  - family-names: Pinto
+    given-names: David
+    affiliation: "Innova y Cree SpA"
+    website: "https://www.linkedin.com/in/david-pinto-i/"
+  - name: "Innova y Cree SpA"
+    website: "https://innovaycree.com"
+preferred-citation:
+  type: software
+  title: "benchmark-ia-verificable: arnés de evaluación de alucinaciones para motores RAG por HTTP"
+  version: 1.0.0
+  year: 2026
+  authors:
+    - family-names: Pinto
+      given-names: David
+      affiliation: "Innova y Cree SpA"
+  url: "https://github.com/Davidpintoi/benchmark-ia-verificable"
+  notes: "DOI de Zenodo en trámite; al emitirse, se añade aquí y en README.md."

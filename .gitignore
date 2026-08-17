@@ -1,0 +1,8 @@
+__pycache__/
+*.pyc
+resultados*.json
+informe*.md
+revision*.csv
+.env
+*.tok
+.venv/

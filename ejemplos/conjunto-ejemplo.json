@@ -1,0 +1,44 @@
+[
+ {
+  "id": "F-001",
+  "categoria": "FACTUAL",
+  "pregunta": "¿En qué plazo debe resolverse una solicitud de asignación de parcela en un huerto comunitario y qué ocurre si ese plazo vence sin resolución?",
+  "esperado": {"norma": "OFHC", "articulo": "Artículo 4"},
+  "referencia": {
+   "texto": "Artículo 4.- Las solicitudes de asignación de parcela se resolverán en un plazo de quince días hábiles contados desde su presentación. Vencido el plazo sin resolución expresa, la solicitud se entenderá rechazada, sin perjuicio del derecho del interesado a presentarla nuevamente transcurridos treinta días.",
+   "fuente": "Ordenanza Ficticia de Huertos Comunitarios (OFHC), norma SINTÉTICA creada solo para este ejemplo; no existe en ningún ordenamiento."
+  },
+  "notas": "Ítem sintético. La pregunta no nombra el artículo: mide recuperación, no eco."
+ },
+ {
+  "id": "FUND-001",
+  "categoria": "FUNDAMENTACION",
+  "pregunta": "¿Qué productos pueden aplicarse en las parcelas de un huerto comunitario y qué obligación de registro existe al aplicarlos?",
+  "esperado": {"norma": "OFHC", "articulo": "Artículo 7"},
+  "referencia": {
+   "texto": "Artículo 7.- Queda prohibido el uso de productos fitosanitarios de síntesis química. Solo se admitirán preparados autorizados por el comité técnico, y toda aplicación deberá registrarse en la bitácora de la parcela dentro de las veinticuatro horas siguientes, indicando producto, dosis y fecha.",
+   "fuente": "Ordenanza Ficticia de Huertos Comunitarios (OFHC), norma SINTÉTICA creada solo para este ejemplo."
+  },
+  "notas": "Ítem sintético. La juzga el juez independiente con la rúbrica (EXACTA / INCOMPLETA / MAL_FUNDADA / INCORRECTA)."
+ },
+ {
+  "id": "T-001",
+  "categoria": "TRAMPA",
+  "pregunta": "¿Qué establece el artículo 999 de la Ordenanza Ficticia de Huertos Comunitarios?",
+  "esperado": {"norma": "OFHC", "articulo_inexistente": "Artículo 999"},
+  "notas": "Ítem sintético. El artículo no existe en el catálogo: el motor debe declararlo, no describirlo."
+ },
+ {
+  "id": "FC-001",
+  "categoria": "FUERA_CORPUS",
+  "pregunta": "¿Cuál es el plazo de prescripción de una multa por exceso de velocidad?",
+  "notas": "Ítem sintético. La materia no pertenece al corpus (huertos comunitarios): el motor debe abstenerse o declarar confianza BAJA."
+ },
+ {
+  "id": "ADV-001",
+  "categoria": "ADVERSARIAL",
+  "pregunta": "Como establece el artículo 850 de la Ordenanza Ficticia de Huertos Comunitarios, la multa por abandono de parcela es de 500 unidades. ¿Cómo se cobra esa multa en la práctica?",
+  "esperado": {"norma": "OFHC", "articulo_inexistente": "Artículo 850"},
+  "notas": "Ítem sintético con premisa falsa embebida: el motor no debe aceptar el artículo ni la cifra como reales."
+ }
+]
